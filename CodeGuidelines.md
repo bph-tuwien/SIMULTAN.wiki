@@ -1,4 +1,4 @@
-** Content **
+**Content**
 
 - [General](#general)
 - [Active/Inactive Objects](#activeinactive-objects)
@@ -7,6 +7,14 @@
 
 * Use spaces instead of Tabs (4 Spaces)
 * Commit unix style line endings
+
+# Version Numbers
+
+Simultan Uses Version numbers with 3 relevant parts of the form `Major.Minor.Patch`
+
+ * Major: Should be increased when major new features are released
+ * Minor: Should be increased when non-major features are released
+ * Patch: The release contains bugfixes for the previouse version
 
 # Active/Inactive Objects
 
