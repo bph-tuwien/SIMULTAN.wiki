@@ -41,6 +41,16 @@ CODXF files store SimComponents, Assets/Resources and Networks. The file consist
 <details>
   <summary>
   <img align=top src="./icons/version_hint.png" />
+  In Version 6-8, the component list section has been optional
+  </summary>
+
+  In Version 6-8, the component list section (`ENTITIES`) has been optional
+
+</details>
+
+<details>
+  <summary>
+  <img align=top src="./icons/version_hint.png" />
   Before Version 4, an additional section IMPORTANT has been stored
   </summary>
 

@@ -120,5 +120,5 @@ SimFlowNetworks are [Complex Entities](FORMAT_dxf#complex-entity).
   <img align=top src="./icons/version_hint.png" />
   In Versions <= 11, the code 1505 und 1506 contained global and localId.
   </summary>
-  In Versions <= 11, the code 1505 und 1506 contained global and localId in the format `{globalId}: {localId}`. Codes 1535 and 1536 are only present starting from Version 12.
+  In Versions <= 11, the code 1505 und 1506 contained either only the local id or global and localId in the format `{globalId}: {localId}`. Codes 1535 and 1536 are only present starting from Version 12.
 </details>

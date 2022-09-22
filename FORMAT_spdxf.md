@@ -45,6 +45,24 @@
     [Color](FORMAT_dxf.md/#a-name"color"colora), see `SitePlannerBuilding.CustomColor`\
     _Pre version 12:_ Formatted with RGB values separated by a whitespace like `R G B`
 * 11016 (`VALUE_MAPPING_ASSOCIATIONS`, type=[int32/array](FORMAT_dxf#arrays))\
+  Value: Array count, see `Siteplanner.ValueMappings`
+  
+* 11019 (`VALUE_MAPPING_ACTIVE_ASSOCIATION_INDEX`, type=int32)\[optional\]\
+  Value: `Siteplanner.ActiveValueMapping`, an index into the `VALUE_MAPPING_ASSOCIATIONS` array
+* 0 (`ENTITY_START`, type=string)\
+  Value: `ENDSEC`
+
+<details>
+  <summary>
+  <img align=top  src="./icons/version_hint.png" />
+Before Vesion 13 the `VALUE_MAPPING_ASSOCIATIONS` contained the full data for the value mappings.
+  </summary>
+
+Before Vesion 13 the VALUE_MAPPING_ASSOCIATIONS contained the full data for the value mappings. Starting from 13, value mappings (`SimValueMapping`) are global SimObjects and only their Id is referenced.
+
+The old definition was:
+
+* 11016 (`VALUE_MAPPING_ASSOCIATIONS`, type=[int32/array](FORMAT_dxf#arrays))\
   Value: Array count, see `Siteplanner.ValueMap.ParametersAssociations`
   * 11018 (`VALUE_MAPPING_ASSOCIATION_NAME`, type=string)\
     see `ValueMappingAssociation.Name`
@@ -64,10 +82,8 @@
     * [MaximumPrefilter](#maximumprefilter)
     * [MinimumPrefilter](#minimumprefilter)
     * [AveragePrefilter](#averageprefilter)
-* 11019 (`VALUE_MAPPING_ACTIVE_ASSOCIATION_INDEX`, type=int32)\[optional\]\
-  Value: `Siteplanner.ValueMap.ActiveParametersAssociationIndex`
-* 0 (`ENTITY_START`, type=string)\
-  Value: `ENDSEC`
+
+</details>
 
 <details>
   <summary>

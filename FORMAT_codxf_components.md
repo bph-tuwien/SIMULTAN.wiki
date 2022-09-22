@@ -1119,7 +1119,7 @@ SEQEND
   * 1621 (`INST_NETWORKELEMENT_ID`, type=int64)\
   Value: The local Id of the referenced network element. See [SimId](FORMAT_dxf#simid)
   * 1666 (`INST_NETWORKELEMENT_LOCATION`, type=guid)\
-  Value: The global Id of the referenced network element. See [SimId](FORMAT_dxf#simid)
+  Value: The global Id of the referenced network element. See [SimId](FORMAT_dxf#simid). Note, that in some old version there has been a bug where the global id was set to Empty although it should have been the project Id.
 
 </details>
 
