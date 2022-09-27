@@ -15,7 +15,9 @@ CODXF files store SimComponents, Assets/Resources and Networks. The file consist
 * Network Section (`NETWORKS`)\
   Contains `SimFlowNetwork`, see [CODXF - Networks](FORMAT_codxf_networks)
 * SimNetwork Section (`SIMNETWORKS`)
-* Cointains `SimNetworks`, see [CODXF - SimNetworks](FORMAT_codxf_simnetworks)
+  Contains `SimNetworks`, see [CODXF - SimNetworks](FORMAT_codxf_simnetworks)
+* ValueMapping Section (`VALUEMAPPINGS`)
+* Contains `SimValueMapping`, see [CODXF - ValueMappings](FORMAT_codxf_valuemappings)
 * EOF Section (`EOF`)
 
 <details>

@@ -46,7 +46,10 @@
     _Pre version 12:_ Formatted with RGB values separated by a whitespace like `R G B`
 * 11016 (`VALUE_MAPPING_ASSOCIATIONS`, type=[int32/array](FORMAT_dxf#arrays))\
   Value: Array count, see `Siteplanner.ValueMappings`
-  
+  * 11031 (`VALUE_MAPPING_GLOBAL_ID`, type=GUID)\
+  Value: Global Id of the ValueMapping
+  * 11032 (`VALUE_MAPPING_LOCAL_ID`, type=long)\
+  Value: Global Id of the ValueMapping
 * 11019 (`VALUE_MAPPING_ACTIVE_ASSOCIATION_INDEX`, type=int32)\[optional\]\
   Value: `Siteplanner.ActiveValueMapping`, an index into the `VALUE_MAPPING_ASSOCIATIONS` array
 * 0 (`ENTITY_START`, type=string)\
@@ -64,17 +67,17 @@ The old definition was:
 
 * 11016 (`VALUE_MAPPING_ASSOCIATIONS`, type=[int32/array](FORMAT_dxf#arrays))\
   Value: Array count, see `Siteplanner.ValueMap.ParametersAssociations`
-  * 11018 (`VALUE_MAPPING_ASSOCIATION_NAME`, type=string)\
+  * 11018 (`VALUE_MAPPING_NAME`, type=string)\
     see `ValueMappingAssociation.Name`
-  * 11020 (`VALUE_MAPPING_VALUE_TABLE_LOCATION`, type=Guid)\
+  * 11020 (`VALUE_MAPPING_VALUE_TABLE_GLOBALID`, type=Guid)\
     see `ValueMappingAssociation.Parameters.ValueTable.GlobalId`
-  * 11015 (`VALUE_MAPPING_VALUE_TABLE_KEY`, type=long)\
+  * 11015 (`VALUE_MAPPING_VALUE_TABLE_LOCALID`, type=long)\
     see `ValueMappingAssociation.Parameters.ValueTable.LocalId`
   * 11010 (`VALUE_MAPPING_INDEX_USAGE`, type=int32/enum)\
     see `ValueMappingAssociation.Parameters.ComponentIndexUsage`
   * 11025 (`VALUE_MAPPING_COLOR_MAP`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence)) \
     Value: Color Map count, **currently always 1**, Can be one of different complex entities representing `Data.Siteplanner.IValueToColorMap`
-    * [MultiThresholdColorMap](#multilineargradientcolormap)
+    * [MultiThresholdColorMap](#multithresholdcolormap)
     * [MultiLinearGradientColorMap](#multilineargradientcolormap)
   * 11026 (`VALUE_MAPPING_PREFILTER`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence)) \
     Value: Prefilter count, **currently always 1**, Can be one of different complex entities representing `Data.Siteplanner.IValuePrefilter`
@@ -586,7 +589,7 @@ These are the [Entity Sequence](FORMAT_dxf#entity-sequence) representing differe
 ### MultiThresholdColorMap
 
 * 0 (`ENTITY_START`, type=string)\
-  Value: `COLOR_MAP_MULTI_THESHOLD`
+  Value: `COLOR_MAP_MULTI_THRESHOLD`
 * 11027 (`VALUE_MAPPING_COLOR_MAP_MARKER`, type=[int32/array](FORMAT_dxf#arrays))\
   Value: Marker count, see `MarkerColorMapParameters.Markers`
   * 11028 (`VALUE_MAPPING_COLOR_MAP_MARKER_VALUE`, type=double)\
@@ -647,5 +650,17 @@ These are the complex entities representing different implementations of `Data.S
 
 ## ComponentIndexUsage
 
+* 0: `ComponentIndexUsage.Row`
+* 1: `ComponentIndexUsage.Column`
+
+<details>
+  <summary>
+  <img align=top  src="./icons/version_hint.png" />
+Before Vesion 12 different values were used
+  </summary>
+Before Version 12, the following values were used
+
 * Row: `ComponentIndexUsage.Row`
 * Column: `ComponentIndexUsage.Column`
+
+</details>
