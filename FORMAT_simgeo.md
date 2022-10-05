@@ -1,6 +1,6 @@
 ## General
 
-Current Version: 10
+Current Version: 11
 
 * In PlainText format, all numbers end with ;
 * Bool = 1 byte, 0 = False, else True
@@ -29,6 +29,7 @@ HEADER
 	LinkedModelCount	int32			>= 2
 	ProxyCount		int32			>= 4
 	GeoRefCount		int32			>= 7
+	ValueMappingCount	int32			>= 11
 	NextUsabelId		ulong			>= 10			The next usable Id for BaseGeometies.
 	
 CONTENT
@@ -216,6 +217,13 @@ CONTENT
 		ReferencePosY	double
 		ReferencePosZ	double
 	}
+
+	ValueMappings (# ValueMappingCount)			>= 11
+	{
+		ValueMappingLocalId		long			>= 11
+	}
+
+	ActiveValueMappingLocalId	long			>= 11
 
 	Linked Models (# LinkedModelCount)
 	{
