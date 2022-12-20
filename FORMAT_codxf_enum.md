@@ -18,6 +18,7 @@
   - [SimComponentContentSorting](#simcomponentcontentsorting)
   - [SimFlowNetworkCalcDirection](#simflownetworkcalcdirection)
   - [SimFlowNetworkOperator](#simflownetworkoperator)
+  - [SimInstancePlacementState](#siminstanceplacementstate)
 
 # Enumerations
 
@@ -421,3 +422,8 @@ Flags, serialized as uint32.
 - `:=`: `SimFlowNetworkOperator.Assignment`
 
 </details>
+
+## SimInstancePlacementState
+
+- 0: `SimInstancePlacementState.Valid`
+- 1: `SimInstancePlacementState.InstanceTargetMissing`
