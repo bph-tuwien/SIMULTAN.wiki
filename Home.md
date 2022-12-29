@@ -24,7 +24,7 @@ Welcome to the SIMULTAN Developer documentation!
  * [*.gmdxf (GeoMap DXF)](Format_gmdxf)
  * [*.metadxf (Project Metadata DXF)](FORMAT_metadxf)
  * [*.simlinks (MultiLink DXF)](FORMAT_simlinks)
- * [*.txdxf (Taxonomy DXF)](FORMAT_txdxf.md)
+ * [*.txdxf (Taxonomy DXF)](FORMAT_txdxf)
 
 **Obsolete**
 
