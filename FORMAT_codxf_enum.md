@@ -18,6 +18,7 @@
   - [SimComponentContentSorting](#simcomponentcontentsorting)
   - [SimFlowNetworkCalcDirection](#simflownetworkcalcdirection)
   - [SimFlowNetworkOperator](#simflownetworkoperator)
+  - [SimGeometryParameterSource](#simgeometryparametersource)
 
 # Enumerations
 
@@ -421,3 +422,8 @@ Flags, serialized as uint32.
 - `:=`: `SimFlowNetworkOperator.Assignment`
 
 </details>
+
+## SimGeometryParameterSource
+
+- 0: `SimGeometryParameterSource.Invalid`
+- 1: `SimGeometryParameterSource.FaceArea`

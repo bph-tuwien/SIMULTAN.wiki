@@ -66,11 +66,26 @@ MVDXF files store SimMultiValues. The file consists of two sections:
   Value: Number of rows in the table data
 * 901 (`DATA_COLUMN_COUNT`, int32)\
   Value: Number of columns in the table data
-  * 1122 (`MV_DATA`, string/int32-list)\
-    Value: List of double values (F8 format) in a row, separated by `_|_` (`DELIMITER_WITHIN_ENTRY`).\
-    Repeats `DATA_ROW_COUNT` number of times.
+* 1122 (`MV_DATA`, string/int32-list)\
+  Value: List of values in a row, separated by `;` (`DELIMITER_WITHIN_ENTRY`).\
+  Each entry starts with a type identifier character (except for NULL values). The following formats are used
+  * `d`: Double in F8 format
+  * `n`: Integer
+  * `s`: Escaped string. Linebreaks are replaced with `\n`, `;` is replaced with `\;` and `\` is replaced with `\\`.
+  * `b`: Boolean. `1` means True, `0` means False
+  
+  Repeats `DATA_ROW_COUNT` number of times.
 * 1121: (`ADDITIONAL_INFO`, [string/multiline](FORMAT_dxf#string-multiline))\
   Value: See `SimMultiValueBigTableHeader.AdditionalInfo`
+
+<details>
+  <summary>
+  <img align=top  src="./icons/version_hint.png" />
+  Before Version 18, 1122 (MV_DATA) contained double values
+  </summary>
+
+  Before Version 18, 1122 (`MV_DATA`) contained double values (F8 format) in a row, separated by `_|_` (`DELIMITER_WITHIN_ENTRY`).
+</details>
 
 ### Example
 
