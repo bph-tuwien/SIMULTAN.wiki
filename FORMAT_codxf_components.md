@@ -1324,6 +1324,8 @@ SimInstancePlacementGeometries are [Complex Entities](FORMAT_dxf#complex-entity)
   Value: The resource key of the geometry file
 * 1664 (`GEOM_REF_ID`, type=uint64)\
   Value: The Id of the referenced geometry in the geometry file.
+* 1672 (`PLACEMENT_STATE`, type=uint32/enum)\
+  See [SimInstancePlacementState](FORMAT_codxf_enum#siminstanceplacementstate)
 * 0 (`ENTITY_START`, type=string)\
   Value: `SEQEND`, See [Complex Entity](FORMAT_dxf#complex-entity).
 

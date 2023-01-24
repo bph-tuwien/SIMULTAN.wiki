@@ -19,6 +19,7 @@
   - [SimFlowNetworkCalcDirection](#simflownetworkcalcdirection)
   - [SimFlowNetworkOperator](#simflownetworkoperator)
   - [SimGeometryParameterSource](#simgeometryparametersource)
+  - [SimInstancePlacementState](#siminstanceplacementstate)
 
 # Enumerations
 
@@ -427,3 +428,7 @@ Flags, serialized as uint32.
 
 - 0: `SimGeometryParameterSource.Invalid`
 - 1: `SimGeometryParameterSource.FaceArea`
+## SimInstancePlacementState
+
+- 0: `SimInstancePlacementState.Valid`
+- 1: `SimInstancePlacementState.InstanceTargetMissing`
