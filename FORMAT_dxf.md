@@ -4,7 +4,7 @@
   - [Sections](#sections)
   - [Version Section](#version-section)
 - [Special Types](#special-types)
-    - [Multi-line Strings](#string-multiline)
+    - [Multi-line Strings](#multi-line-strings)
     - [Arrays](#arrays)
     - [Nested Lists](#nested-lists)
     - [Entity Sequence](#entity-sequence)
@@ -14,6 +14,12 @@
     - [Color](#color)
     - [Quaternion](#quaternion)
     - [DateTime](#datetime)
+- [Old](#old)
+        - [Table of Contents](#table-of-contents)
+    - [DXF File Structure](#dxf-file-structure)
+      - [Lists within Objects](#lists-within-objects)
+    - [General Codes: \[-11, 1000\]](#general-codes--11-1000)
+    - [Type-Specific Codes](#type-specific-codes)
 
 # General Remarks about the DXF format and its usage in SIMULTAN
 
@@ -163,6 +169,13 @@ SEQEND
 SEQEND
 0
 ENTCTN
+```
+
+Due to performance reasons, empty lists only write the start tag, but not the three entity start entries. Example of the same list as above, but with 0 elements:
+
+```
+1407
+0
 ```
 
 ### Complex Entity
