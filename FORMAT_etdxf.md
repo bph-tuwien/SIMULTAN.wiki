@@ -7,6 +7,7 @@
   - [DataMapping Rules](#datamapping-rules)
     - [SimDataMappingRuleComponent](#simdatamappingrulecomponent)
     - [SimDataMappingRuleParameter](#simdatamappingruleparameter)
+    - [SimDataMappingRuleInstance](#simdatamappingruleinstance)
   - [ExcelTool](#exceltool)
   - [ExcelMappingNode](#excelmappingnode)
   - [ExcelMappedData](#excelmappeddata)
@@ -15,9 +16,11 @@
   - [DataMapping Filter Properties](#datamapping-filter-properties)
     - [SimDataMappingComponentFilterProperties](#simdatamappingcomponentfilterproperties)
     - [SimDataMappingParameterFilterProperties](#simdatamappingparameterfilterproperties)
+    - [SimDataMappingInstanceFilterProperties](#simdatamappinginstancefilterproperties)
   - [DataMapping Properties](#datamapping-properties)
     - [SimDataMappingComponentMappingProperties](#simdatamappingcomponentmappingproperties)
     - [SimDataMappingParameterMappingProperties](#simdatamappingparametermappingproperties)
+    - [SimDataMappingInstanceMappingProperties](#simdatamappinginstancemappingproperties)
   - [SimDataMappingFilterType](#simdatamappingfiltertype)
   - [SimDataMappingDirection](#simdatamappingdirection)
   - [SimDataMappingReferencePoint](#simdatamappingreferencepoint)
@@ -119,6 +122,7 @@ Typename: `SIMULTAN.DataMapping.SimDataMappingRuleComponent`
   May contain:
   *  [SimDataMappingRuleComponent](#SimDataMappingRuleComponent)
   *  [SimDataMappingRuleParameter](#SimDataMappingRuleParameter)
+  *  [SimDataMappingRuleInstance](#SimDataMappingRuleInstance)
 
 ### SimDataMappingRuleParameter
 
@@ -139,6 +143,31 @@ Typename: `SIMULTAN.DataMapping.SimDataMappingRuleParameter`
     See [Data Mapping Filter](#data-mapping-filter)
   * 6018 (`RULE_FILTER_VALUE`)\
     See [Data Mapping Filter](#data-mapping-filter)
+
+### SimDataMappingRuleInstance
+
+Entity name: `DATAMAPPING_RULE_INSTANCE`\
+Typename: `SIMULTAN.DataMapping.SimDataMappingRuleInstance`
+
+* 6006 (`RULE_PROPERTIES`, type=[int32/array](FORMAT_dxf#arrays))\
+  Value: Number of properties
+  * 910 (`X_VALUE`, type=int32/enum)\
+    See [SimDataMappingInstanceMappingProperties](#simdatamappinginstancemappingproperties)
+* 6010 (`RULE_FILTER`, type=[int32/array](FORMAT_dxf#arrays))\
+  Value: Number of filter
+  * 6016 (`RULE_FILTER_PROPERTY`, type=uint32/enum)\
+    See [SimDataMappingInstanceFilterProperties](#SimDataMappingInstanceFilterProperties)
+  * 6017 (`RULE_FILTER_TYPE`, type=uint32/enum)\
+    See [SimDataMappingFilterType](#SimDataMappingFilterType)
+  * 6019 (`RULE_FILTER_VALUE2`, optional)\
+    See [Data Mapping Filter](#data-mapping-filter)
+  * 6018 (`RULE_FILTER_VALUE`)\
+    See [Data Mapping Filter](#data-mapping-filter)
+* 6013 (`RULE_CHILDREN`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))\
+  Value: Number of child rules\
+  May contain:
+  *  [SimDataMappingRuleComponent](#SimDataMappingRuleComponent)
+  *  [SimDataMappingRuleParameter](#SimDataMappingRuleParameter)
 
 
 ## ExcelTool
@@ -602,6 +631,11 @@ Name
 - 2: `SimDataMappingParameterFilterProperties.Propagation`
 - 3: `SimDataMappingParameterFilterProperties.Category`
 
+### SimDataMappingInstanceFilterProperties
+
+- 0: `SimDataMappingInstanceFilterProperties.Name`
+- 1: `SimDataMappingInstanceFilterProperties.InstanceType`
+
 ## DataMapping Properties
 
 ### SimDataMappingComponentMappingProperties
@@ -619,6 +653,11 @@ Name
 - 4: `SimDataMappingParameterMappingProperties.Unit`
 - 5: `SimDataMappingParameterMappingProperties.Min`
 - 6: `SimDataMappingParameterMappingProperties.Max`
+
+### SimDataMappingInstanceMappingProperties
+
+- 0: `SimDataMappingComponentMappingProperties.Name`
+- 1: `SimDataMappingComponentMappingProperties.Id`
 
 ## SimDataMappingFilterType
 
