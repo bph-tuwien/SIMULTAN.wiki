@@ -40,8 +40,10 @@ File contains a `TAXONOMY_SECTION` containing multiple [SimTaxonomy](#simtaxonom
   Value: Name of the taxonomy
 * 22002 (`TAXONOMY_DESCRIPTION`, type=string)\
   Value: Description of the taxonomy, can be empty
-* 22005 (`TAXONOMY_IS_READONLY`, type=bool)\
+* 22005 (`TAXONOMY_IS_READONLY`, type=bool, optional)\
   Value: If the taxonomy is readonly, used for default taxonomies
+* 22006 (`TAXONOMY_IS_DELETABLE`, type=bool, optional)\
+  Value: If the taxonomy is deletable, used for default taxonomies
 * 22001 (`TAXONOMY_ENTRIES`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))\
   Value: Number of contained taxonomy entries. _Remarks_: Contains all taxonomy entries stored in `SimTaxonomy.Entries`.
   * [SimTaxonomyEntry](#simtaxonomyentry)

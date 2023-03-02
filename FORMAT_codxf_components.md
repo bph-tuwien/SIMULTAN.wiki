@@ -25,8 +25,8 @@ SimComponents are [Complex Entities](FORMAT_dxf#complex-entity).
 
 * 0 (`ENTITY_START`, type=string)\
   Value: `COMPONENT`
-* 904 (`ENTITY_KEY`, type=SimSlot)\
-  Value: The slot for child components. See [SimSlot](#simslot). _Remarks_: Only present for child components
+* 904 (`ENTITY_KEY`, type=string)\
+  Value: The slot extension for child components. See [SimSlot](#simslot). _Remarks_: Only present for child components
 * 100 (`CLASS_NAME`)\
   Value: `SIMULTAN.Data.Components.SimComponent`
 * 900 (`ENTITY_LOCAL_ID`, type=int64)\
@@ -43,8 +43,8 @@ SimComponents are [Complex Entities](FORMAT_dxf#complex-entity).
   See [SimComponentValidity](FORMAT_codxf_enum#simcomponentvalidity)
 * 1432 (`PROFILE`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))
   * [SimAccessProfileEntry](#simaccessprofileentry)
-* 1406 (`CURRENT_SLOT`, type=string)\
-  see `SimComponent.CurrrentSlot` and [SimSlot](#simslot). _Remarks_: Contains only a slot base string.
+* 1406 (`CURRENT_SLOT`, type=long)\
+  see `SimComponent.CurrrentSlot` and [SimSlot](#simslot). _Remarks_: Contains the local id of the referenced taxonomy entry
 * 1420 (`COLOR`, type=[color](FORMAT_dxf#color))\
   see `SimComponent.ComponentColor`
 * 1407 (`CONTAINED_COMPONENTS`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))\
@@ -52,8 +52,10 @@ SimComponents are [Complex Entities](FORMAT_dxf#complex-entity).
   * [SimComponent](#simcomponent)
 * 1408 (`CONTAINED_COMPONENT_SLOTS`, type=[int32/array](FORMAT_dxf#arrays))\
   Value: Number of component placeholders.
-  * 909 (`STRING_VALUE`, type=[SimSlot](#simslot))\
-    Value: The slot of the placeholder
+  * 909 (`STRING_VALUE`, type=string\
+    Value: The slot extension of the placeholder
+  * 1461 (`SLOT_TAXONOMY_ENTRY_ID`, type=long)\
+    Value: The local Id of the referenced taxonomy entry of the slot
 * 1409 (`REFERENCED_COMPONENTS`, type=[int32/array](FORMAT_dxf#arrays))
   * [SimComponentReference](#simcomponentreference)
 * 1410 (`CONTAINED_PARAMETERS`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))\
@@ -241,6 +243,8 @@ ENTCTN
   Value: See `SimParameter.Unit`
 * 1003 (`CATEGORY`, type=uint32/enum)\
   Value: See [SimCategory](FORMAT_codxf_enum#simcategory)
+* 1017 (`TAXONOMY_ENTRY_ID`, type=long, optional)\
+  Value: The local id of the name taxonomy entry if set
 * 1004 (`PROPAGATION`, type=uint32/enum)\
   Value: See [SimInfoFlow](FORMAT_codxf_enum#siminfoflow)
 * 1014 (`INSTANCE_PROPAGATION`, type=uint32/enum)\
@@ -394,8 +398,10 @@ Always consists of the same four entries. Usage of the entries depends on the ty
 
 ## SimComponentReference
 
-* 909 (`STRING_VALUE`, type=[SimSlot](#simslot))\
-  Value: See `SimComponentReference.Slot`
+* 909 (`STRING_VALUE`, type=string)\
+  Value: The slot extensions. See `SimComponentReference.Slot`
+* 1461 (`SLOT_TAXONOMY_ENTRY_ID`, type=long)\
+  Value: The local Id of the referenced taxonomy entry of the slot
 * 910 (`X_VALUE`, type=guid)\
   Value: Local Id of the referenced SimComponent, see [SimId](FORMAT_dxf#simid)
 * 920 (`Y_VALUE`, type=int64)\
@@ -1384,4 +1390,12 @@ SIMULTAN.Data.Components.SimAccessProfileEntry
 
 ## SimSlot
 
-Consists of a slot name and an extension string, for serialization the two parts are connected with a separator string `_0`. For example, the slot `Import` with extension `23` is serialized as `Import_023`.
+Consists of a reference to a taxonomy entry as its name and an extension string. The extension is saved as a string and the taxonomy entry reference is saved as the local id of the taxonomy entry. 
+
+<details>
+  <summary>
+  <img align=top src="./icons/version_hint.png" />
+  Before version 16:
+  </summary>
+  Consists of a slot name and an extension string, for serialization the two parts are connected with a separator string `_0`. For example, the slot `Import` with extension `23` is serialized as `Import_023`.
+</details>
