@@ -1,6 +1,6 @@
 ## General
 
-Current Version: 11
+Current Version: 12
 
 * In PlainText format, all numbers end with ;
 * Bool = 1 byte, 0 = False, else True
@@ -227,6 +227,7 @@ CONTENT
 
 	Linked Models (# LinkedModelCount)
 	{
-		Path		string						Path relative to current file
+		Path		string						<  12 	Path relative to current file
+		FileId		int32						>= 12	Resource file Id of the linked file
 	}
 ```
