@@ -14,7 +14,7 @@ Current Version: 12
 HEADER
 	FormatType		char(UTF16)					Either B for binary or T for Plaintext
 	Version			string			
-	ModelID			string			>= 8			Guid in N format
+	ModelID			string			>= 8, < 12			Guid in N format
 	ModelID			ulong			[5-7]
 	ModelPermissions	ulong			>= 6			Flags
 	GeometryPermissions	ulong			>= 6			Flags
