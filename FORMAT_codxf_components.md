@@ -7,7 +7,6 @@
   - [SimComponentReference](#simcomponentreference)
   - [SimCalculation](#simcalculation)
   - [CalculatorMapping](#calculatormapping)
-  - [ExcelComponentMapping](#excelcomponentmapping)
   - [SimChatItem](#simchatitem)
   - [SimComponentInstance](#simcomponentinstance)
   - [SimInstancePlacement](#siminstanceplacement)
@@ -68,8 +67,6 @@ SimComponents are [Complex Entities](FORMAT_dxf#complex-entity).
   * [SimComponentInstance](#simcomponentinstance)
 * 1416 (`CALCULATOR_MAPPINGS`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))
   * [CalculatorMapping](#calculatormapping)
-* 1418 (`MAPPINGS_TO_EXCEL_TOOLS`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))
-  * [ExcelComponentMapping](#excelcomponentmapping)
 * 8101 (`CONVERSATION`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))
   * [SimChatItem](#simchatitem)
 * 1419 (`VISIBILTY`, type=uint32/enum)\
@@ -78,6 +75,79 @@ SimComponents are [Complex Entities](FORMAT_dxf#complex-entity).
   see [SimComponentContentSorting](FORMAT_codxf_enum#simcomponentcontentsorting)
 * 0 (`ENTITY_START`, type=string)\
   Value: `SEQEND`, See [Complex Entity](FORMAT_dxf#complex-entity).
+
+
+<details>
+  <summary>
+  <img align=top  src="./icons/version_hint.png" />
+  Before Version 21, an additional entity sequence 1418 (MAPPINGS_TO_EXCEL_TOOLS) was included
+  </summary>
+
+Before Version 21, an additional entity sequence `1418 (MAPPINGS_TO_EXCEL_TOOLS)` was included after `1416 (CALCULATOR_MAPPINGS)`. The sequence had the following specification:
+
+* 1418 (`MAPPINGS_TO_EXCEL_TOOLS`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))
+  * [ExcelComponentMapping](#excelcomponentmapping)
+
+**ExcelComponentMapping**
+
+  * 0 (`ENTITY_START`, type=string)\
+    Value: `EXCEL_MAPPING`
+  * 100 (`CLASS_NAME`, type=string)\
+    Value: `SIMULTAN.Excel.ExcelComponentMapping`
+  * 6201 (`MAP_PATH`, type=[int32/array](FORMAT_dxf#arrays))
+    Value: Number of Pathes in the mapping
+    * 910 (`X_VALUE`, type=int64)\
+      Local Id, see [SimId](FORMAT_dxf#simid)
+    * 920 (`Y_VALUE`, type=guid)\
+      Global Id, see [SimId](FORMAT_dxf#simid)
+  * 6202 (`MAP_TOOL_NAME`, type=string)\
+    Value: see `ExcelComponentMapping.ToolName`
+  * 6204 (`MAP_RULE_NAME`, type=string)\
+    Value: see `ExcelComponentMapping.RuleName`
+  * 6205 (`MAP_RULE_INDEX`, type=int32)\
+    Value: see `ExcelComponentMapping.RuleIndexInTool`
+
+  <details>
+    <summary>
+    <img align=top src="./icons/version_hint.png" />
+    The global id in the path is only available starting from Version 12
+    </summary>
+
+    The global id (920, `Y_VALUE`) in 6201 (`MAP_PATH`) is only available starting from Version 12
+  </details>
+
+  <details>
+    <summary>
+    <img align=top src="./icons/dxf_example.png" />
+    ExcelComponentMapping
+    </summary>
+
+  ```
+  0
+  EXCEL_MAPPING
+  100
+  SIMULTAN.Excel.ExcelComponentMapping
+  6201
+  2
+  910
+  5566
+  920
+  00000000-0000-0000-0000-000000000000
+  910
+  9876
+  920
+  00000000-0000-0000-0000-000000000000
+  6202
+  ExcelTool
+  6204
+  ExcelRule
+  6205
+  1
+  ```
+
+  </details>
+
+</details>
 
 
 <details>
@@ -820,65 +890,6 @@ My Custom Mapping
 </details>
 
 
-## ExcelComponentMapping
-
-* 0 (`ENTITY_START`, type=string)\
-  Value: `EXCEL_MAPPING`
-* 100 (`CLASS_NAME`, type=string)\
-  Value: `SIMULTAN.Excel.ExcelComponentMapping`
-* 6201 (`MAP_PATH`, type=[int32/array](FORMAT_dxf#arrays))
-  Value: Number of Pathes in the mapping
-  * 910 (`X_VALUE`, type=int64)\
-    Local Id, see [SimId](FORMAT_dxf#simid)
-  * 920 (`Y_VALUE`, type=guid)\
-    Global Id, see [SimId](FORMAT_dxf#simid)
-* 6202 (`MAP_TOOL_NAME`, type=string)\
-  Value: see `ExcelComponentMapping.ToolName`
-* 6204 (`MAP_RULE_NAME`, type=string)\
-  Value: see `ExcelComponentMapping.RuleName`
-* 6205 (`MAP_RULE_INDEX`, type=int32)\
-  Value: see `ExcelComponentMapping.RuleIndexInTool`
-
-<details>
-  <summary>
-  <img align=top src="./icons/version_hint.png" />
-  The global id in the path is only available starting from Version 12
-  </summary>
-
-  The global id (920, `Y_VALUE`) in 6201 (`MAP_PATH`) is only available starting from Version 12
-</details>
-
-<details>
-  <summary>
-  <img align=top src="./icons/dxf_example.png" />
-  ExcelComponentMapping
-  </summary>
-
-```
-0
-EXCEL_MAPPING
-100
-SIMULTAN.Excel.ExcelComponentMapping
-6201
-2
-910
-5566
-920
-00000000-0000-0000-0000-000000000000
-910
-9876
-920
-00000000-0000-0000-0000-000000000000
-6202
-ExcelTool
-6204
-ExcelRule
-6205
-1
-```
-
-</details>
-
 ## SimChatItem
 
 
@@ -1089,14 +1100,6 @@ SEQEND
   Value: Local Id of the referenced parameter. Only present when `INST_SIZE_TS_SOURCE` is `1` (Parameter). See [SimId](FORMAT_dxf#simid)
   * 1644 (`INST_SIZE_TS_ADDEND`, type=double)\
   Value: See `SimInstanceSizeTransferDefinitionItem.Addend`
-* 1623 (`INST_PATH`, type=[int32/array](FORMAT_dxf#arrays))\
-  Value: Number of path points
-  * 910 (`X_VALUE`, type=double)\
-    Value: X-Coordinate of the Point
-  * 920 (`Y_VALUE`, type=double)\
-    Value: Y-Coordinate of the Point
-  * 930 (`Z_VALUE`, type=double)\
-    Value: Z-Coordinate of the Point
 * 1650 (`INST_PARAMS`, type=[int32/array](FORMAT_dxf#arrays))\
   Value: Number of instance parameters
   * 1651 (`INST_PARAM_ID`, type=int64)\
@@ -1105,6 +1108,27 @@ SEQEND
     Value: The instance value of the parameter
 * 1667 (`INST_PROPAGATE_PARAM_CHANGES`, type=bool)\
   Value: See `SimComponentInstance.PropagateParameterChanges`
+
+<details>
+  <summary>
+    <img align=top src="./icons/version_hint.png" />
+    Before Version 21, an additional array 1623 INST_PATH was present.
+  </summary>
+
+Before Version 21, an additional array `1623 (INST_PATH)` was present before `1650 (INST_PARAMS)`.
+
+* 1623 (`INST_PATH`, type=[int32/array](FORMAT_dxf#arrays))\
+  Value: Number of path points
+  * 910 (`X_VALUE`, type=double)\
+    Value: X-Coordinate of the Point
+  * 920 (`Y_VALUE`, type=double)\
+    Value: Y-Coordinate of the Point
+  * 930 (`Z_VALUE`, type=double)\
+    Value: Z-Coordinate of the Point
+
+</details>
+
+
 
 <details>
   <summary>
