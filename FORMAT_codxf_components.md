@@ -445,6 +445,8 @@ text value with spaces
 
 - 0 (`ENTITY_START`, type=string)\
   Value: `PARAMETER`
+- 1034 (`PARAMTYPE`, type=int)\
+  Value: 0
 - 100 (`CLASS_NAME`, type=string)\
   Value: `SIMULTAN.Data.Components.SimDoubleParameter`
 - 900 (`ENTITY_LOCAL_ID`, type=int64)\
@@ -599,6 +601,8 @@ text value with spaces
 
 - 0 (`ENTITY_START`, type=string)\
   Value: `PARAMETER`
+- 1034 (`PARAMTYPE`, type=int)\
+  Value: 1
 - 100 (`CLASS_NAME`, type=string)\
   Value: `SIMULTAN.Data.Components.SimIntegerParameter`
 - 900 (`ENTITY_LOCAL_ID`, type=int64)\
@@ -644,6 +648,8 @@ text value with spaces
 
 - 0 (`ENTITY_START`, type=string)\
   Value: `PARAMETER`
+- 1034 (`PARAMTYPE`, type=int)\
+  Value: 2
 - 100 (`CLASS_NAME`, type=string)\
   Value: `SIMULTAN.Data.Components.SimBoolParameter`
 - 900 (`ENTITY_LOCAL_ID`, type=int64)\
@@ -683,6 +689,8 @@ text value with spaces
 
 - 0 (`ENTITY_START`, type=string)\
   Value: `PARAMETER`
+- 1034 (`PARAMTYPE`, type=int)\
+  Value: 3
 - 100 (`CLASS_NAME`, type=string)\
   Value: `SIMULTAN.Data.Components.SimStringParameter`
 - 900 (`ENTITY_LOCAL_ID`, type=int64)\
@@ -722,6 +730,8 @@ text value with spaces
 
 - 0 (`ENTITY_START`, type=string)\
   Value: `PARAMETER`
+- 1034 (`PARAMTYPE`, type=int)\
+  Value: 4
 - 100 (`CLASS_NAME`, type=string)\
   Value: `SIMULTAN.Data.Components.SimEnumParameter`
 - 900 (`ENTITY_LOCAL_ID`, type=int64)\
