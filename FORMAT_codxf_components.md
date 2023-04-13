@@ -7,7 +7,6 @@
   - [SimComponentReference](#simcomponentreference)
   - [SimCalculation](#simcalculation)
   - [CalculatorMapping](#calculatormapping)
-  - [ExcelComponentMapping](#excelcomponentmapping)
   - [SimChatItem](#simchatitem)
   - [SimComponentInstance](#simcomponentinstance)
   - [SimInstancePlacement](#siminstanceplacement)
@@ -64,20 +63,93 @@ SimComponents are [Complex Entities](FORMAT_dxf#complex-entity).
   - [SimCalculation](#simcalculation)
 - 1428 (`INSTANCE_TYPE`, type=uint32/enum)\
   Value: See [SimInstanceType](#siminstancetype)
-- 1414 (`INSTANCES`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))
+
+* 1414 (`INSTANCES`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))
   - [SimComponentInstance](#simcomponentinstance)
-- 1416 (`CALCULATOR_MAPPINGS`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))
+* 1416 (`CALCULATOR_MAPPINGS`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))
   - [CalculatorMapping](#calculatormapping)
-- 1418 (`MAPPINGS_TO_EXCEL_TOOLS`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))
-  - [ExcelComponentMapping](#excelcomponentmapping)
-- 8101 (`CONVERSATION`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))
+* 8101 (`CONVERSATION`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))
   - [SimChatItem](#simchatitem)
-- 1419 (`VISIBILTY`, type=uint32/enum)\
+* 1419 (`VISIBILTY`, type=uint32/enum)\
   see [SimComponentVisibility](FORMAT_codxf_enum#simcomponentvisibility)
+
 - 1421 (`SORTING_TYPE`, type=uint32/enum)\
   see [SimComponentContentSorting](FORMAT_codxf_enum#simcomponentcontentsorting)
 - 0 (`ENTITY_START`, type=string)\
   Value: `SEQEND`, See [Complex Entity](FORMAT_dxf#complex-entity).
+
+<details>
+  <summary>
+  <img align=top  src="./icons/version_hint.png" />
+  Before Version 21, an additional entity sequence 1418 (MAPPINGS_TO_EXCEL_TOOLS) was included
+  </summary>
+
+Before Version 21, an additional entity sequence `1418 (MAPPINGS_TO_EXCEL_TOOLS)` was included after `1416 (CALCULATOR_MAPPINGS)`. The sequence had the following specification:
+
+- 1418 (`MAPPINGS_TO_EXCEL_TOOLS`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))
+  - [ExcelComponentMapping](#excelcomponentmapping)
+
+**ExcelComponentMapping**
+
+- 0 (`ENTITY_START`, type=string)\
+  Value: `EXCEL_MAPPING`
+- 100 (`CLASS_NAME`, type=string)\
+  Value: `SIMULTAN.Excel.ExcelComponentMapping`
+- 6201 (`MAP_PATH`, type=[int32/array](FORMAT_dxf#arrays))
+  Value: Number of Pathes in the mapping
+  - 910 (`X_VALUE`, type=int64)\
+    Local Id, see [SimId](FORMAT_dxf#simid)
+  - 920 (`Y_VALUE`, type=guid)\
+    Global Id, see [SimId](FORMAT_dxf#simid)
+- 6202 (`MAP_TOOL_NAME`, type=string)\
+  Value: see `ExcelComponentMapping.ToolName`
+- 6204 (`MAP_RULE_NAME`, type=string)\
+  Value: see `ExcelComponentMapping.RuleName`
+- 6205 (`MAP_RULE_INDEX`, type=int32)\
+  Value: see `ExcelComponentMapping.RuleIndexInTool`
+
+  <details>
+    <summary>
+    <img align=top src="./icons/version_hint.png" />
+    The global id in the path is only available starting from Version 12
+    </summary>
+
+    The global id (920, `Y_VALUE`) in 6201 (`MAP_PATH`) is only available starting from Version 12
+
+  </details>
+
+  <details>
+    <summary>
+    <img align=top src="./icons/dxf_example.png" />
+    ExcelComponentMapping
+    </summary>
+
+```
+0
+EXCEL_MAPPING
+100
+SIMULTAN.Excel.ExcelComponentMapping
+6201
+2
+910
+5566
+920
+00000000-0000-0000-0000-000000000000
+910
+9876
+920
+00000000-0000-0000-0000-000000000000
+6202
+ExcelTool
+6204
+ExcelRule
+6205
+1
+```
+
+  </details>
+
+</details>
 
 <details>
   <summary>
@@ -446,7 +518,7 @@ text value with spaces
 - 0 (`ENTITY_START`, type=string)\
   Value: `PARAMETER`
 - 1034 (`PARAMTYPE`, type=int)\
-  Value: 0
+  Value: 0 (Double - 0, Integer - 1, Bool - 2, String - 3, Enum - 4)
 - 100 (`CLASS_NAME`, type=string)\
   Value: `SIMULTAN.Data.Components.SimDoubleParameter`
 - 900 (`ENTITY_LOCAL_ID`, type=int64)\
@@ -603,7 +675,7 @@ text value with spaces
 - 0 (`ENTITY_START`, type=string)\
   Value: `PARAMETER`
 - 1034 (`PARAMTYPE`, type=int)\
-  Value: 1
+  Value: 1 (Double - 0, Integer - 1, Bool - 2, String - 3, Enum - 4)
 - 100 (`CLASS_NAME`, type=string)\
   Value: `SIMULTAN.Data.Components.SimIntegerParameter`
 - 900 (`ENTITY_LOCAL_ID`, type=int64)\
@@ -741,7 +813,7 @@ text value with spaces
 - 0 (`ENTITY_START`, type=string)\
   Value: `PARAMETER`
 - 1034 (`PARAMTYPE`, type=int)\
-  Value: 2
+  Value: 2 (Double - 0, Integer - 1, Bool - 2, String - 3, Enum - 4)
 - 100 (`CLASS_NAME`, type=string)\
   Value: `SIMULTAN.Data.Components.SimBoolParameter`
 - 900 (`ENTITY_LOCAL_ID`, type=int64)\
@@ -861,7 +933,7 @@ text value with spaces
 - 0 (`ENTITY_START`, type=string)\
   Value: `PARAMETER`
 - 1034 (`PARAMTYPE`, type=int)\
-  Value: 3
+  Value: 3 (Double - 0, Integer - 1, Bool - 2, String - 3, Enum - 4)
 - 100 (`CLASS_NAME`, type=string)\
   Value: `SIMULTAN.Data.Components.SimStringParameter`
 - 900 (`ENTITY_LOCAL_ID`, type=int64)\
@@ -982,7 +1054,7 @@ text value with spaces
 - 0 (`ENTITY_START`, type=string)\
   Value: `PARAMETER`
 - 1034 (`PARAMTYPE`, type=int)\
-  Value: 4
+  Value: 4 (Double - 0, Integer - 1, Bool - 2, String - 3, Enum - 4)
 - 100 (`CLASS_NAME`, type=string)\
   Value: `SIMULTAN.Data.Components.SimEnumParameter`
 - 900 (`ENTITY_LOCAL_ID`, type=int64)\
@@ -1504,66 +1576,6 @@ My Custom Mapping
 
 </details>
 
-## ExcelComponentMapping
-
-- 0 (`ENTITY_START`, type=string)\
-  Value: `EXCEL_MAPPING`
-- 100 (`CLASS_NAME`, type=string)\
-  Value: `SIMULTAN.Excel.ExcelComponentMapping`
-- 6201 (`MAP_PATH`, type=[int32/array](FORMAT_dxf#arrays))
-  Value: Number of Pathes in the mapping
-  - 910 (`X_VALUE`, type=int64)\
-    Local Id, see [SimId](FORMAT_dxf#simid)
-  - 920 (`Y_VALUE`, type=guid)\
-    Global Id, see [SimId](FORMAT_dxf#simid)
-- 6202 (`MAP_TOOL_NAME`, type=string)\
-  Value: see `ExcelComponentMapping.ToolName`
-- 6204 (`MAP_RULE_NAME`, type=string)\
-  Value: see `ExcelComponentMapping.RuleName`
-- 6205 (`MAP_RULE_INDEX`, type=int32)\
-  Value: see `ExcelComponentMapping.RuleIndexInTool`
-
-<details>
-  <summary>
-  <img align=top src="./icons/version_hint.png" />
-  The global id in the path is only available starting from Version 12
-  </summary>
-
-The global id (920, `Y_VALUE`) in 6201 (`MAP_PATH`) is only available starting from Version 12
-
-</details>
-
-<details>
-  <summary>
-  <img align=top src="./icons/dxf_example.png" />
-  ExcelComponentMapping
-  </summary>
-
-```
-0
-EXCEL_MAPPING
-100
-SIMULTAN.Excel.ExcelComponentMapping
-6201
-2
-910
-5566
-920
-00000000-0000-0000-0000-000000000000
-910
-9876
-920
-00000000-0000-0000-0000-000000000000
-6202
-ExcelTool
-6204
-ExcelRule
-6205
-1
-```
-
-</details>
-
 ## SimChatItem
 
 SimChatItems are [Complex Entities](FORMAT_dxf#complex-entity).
@@ -1773,6 +1785,25 @@ SEQEND
     Value: Local Id of the referenced parameter. Only present when `INST_SIZE_TS_SOURCE` is `1` (Parameter). See [SimId](FORMAT_dxf#simid)
   - 1644 (`INST_SIZE_TS_ADDEND`, type=double)\
     Value: See `SimInstanceSizeTransferDefinitionItem.Addend`
+- 1650 (`INST_PARAMS`, type=[int32/array](FORMAT_dxf#arrays))\
+  Value: Number of instance parameters
+  - 1034 (`PARAMTYPE`, type=int)\
+    Value: Type of the parameter (Double - 0, Integer - 1, Bool - 2, String - 3, Enum - 4)
+  - 1651 (`INST_PARAM_ID`, type=int64)\
+    Value: Id of the parameter
+  - 1652 (`INST_PARAM_VAL`, type=double)\
+    Value: The instance value of the parameter
+- 1667 (`INST_PROPAGATE_PARAM_CHANGES`, type=bool)\
+  Value: See `SimComponentInstance.PropagateParameterChanges`
+
+<details>
+  <summary>
+  <img align=top src="./icons/version_hint.png" />
+    Before Version 21, an additional array 1623 INST_PATH was present.
+  </summary>
+
+Before Version 21, an additional array `1623 (INST_PATH)` was present before `1650 (INST_PARAMS)`.
+
 - 1623 (`INST_PATH`, type=[int32/array](FORMAT_dxf#arrays))\
   Value: Number of path points
   - 910 (`X_VALUE`, type=double)\
@@ -1781,14 +1812,8 @@ SEQEND
     Value: Y-Coordinate of the Point
   - 930 (`Z_VALUE`, type=double)\
     Value: Z-Coordinate of the Point
-- 1650 (`INST_PARAMS`, type=[int32/array](FORMAT_dxf#arrays))\
-  Value: Number of instance parameters
-  - 1651 (`INST_PARAM_ID`, type=int64)\
-    Value: Id of the parameter
-  - 1652 (`INST_PARAM_VAL`, type=double)\
-    Value: The instance value of the parameter
-- 1667 (`INST_PROPAGATE_PARAM_CHANGES`, type=bool)\
-  Value: See `SimComponentInstance.PropagateParameterChanges`
+
+</details>
 
 <details>
   <summary>
