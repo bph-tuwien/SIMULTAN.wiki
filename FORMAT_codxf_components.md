@@ -510,14 +510,14 @@ Instead of Codes 1214-1219, the following codes were used:
 <details>
   <summary>
   <img align=top  src="./icons/dxf_example.png" />
-  Parameter without Value Pointer
+  SimDoubleParameter without Value Pointer
   </summary>
 
 ```
 0
 PARAMETER
-100
-SIMULTAN.Data.Components.SimParameter
+1034
+0
 900
 99
 1001
@@ -549,14 +549,14 @@ text value with spaces
 <details>
   <summary>
   <img align=top src="./icons/dxf_example.png" />
-  Parameter with Value Pointer
-  </summary>
+  SimDoubleParameter with Value Pointer
+</summary>
 
 ```
 0
 PARAMETER
-100
-SIMULTAN.Data.Components.SimParameter
+1034
+0
 900
 99
 1001
@@ -574,7 +574,7 @@ Unit
 1006
 +∞
 1007
-6.00000000
+4.00000000
 1010
 text value with spaces
 1012
@@ -586,12 +586,13 @@ text value with spaces
 1218
 2255
 1215
-1.00000000
+3.00000000
 1216
-2.00000000
+1.00000000
 1217
 0.00000000
 1214
+
 
 ```
 
@@ -644,7 +645,98 @@ text value with spaces
 - 1220 (`GEOSRC_PROPERTY`, type=uint32/enum)\
   Value: See [SimGeometrySourceProperty](FORMAT_codxf_enum#simgeometrysourceproperty). Only present when a SimGeometryParameterSource is attached.
 
-  ## SimBoolParameter
+<details>
+  <summary>
+  <img align=top  src="./icons/dxf_example.png" />
+  SimIntegerParameter without Value Pointer
+  </summary>
+
+```
+0
+PARAMETER
+1034
+1
+900
+99
+1001
+Parameter X
+1002
+Unit
+1003
+66592
+1004
+1
+1014
+2
+1005
+12
+1006
+2147483647
+1007
+45
+1010
+text value with spaces
+1012
+3
+1013
+1
+```
+
+</details>
+
+<details>
+  <summary>
+  <img align=top src="./icons/dxf_example.png" />
+  SimIntegerParameter with Value Pointer
+</summary>
+
+```
+0
+PARAMETER
+1034
+1
+900
+99
+1001
+Parameter X
+1002
+Unit
+1003
+66592
+1004
+1
+1014
+2
+1005
+12
+1006
+2147483647
+1007
+2
+1010
+text value with spaces
+1012
+3
+1013
+1
+1219
+00000000-0000-0000-0000-000000000000
+1218
+2255
+1215
+1.00000000
+1216
+0.00000000
+1217
+0.00000000
+1214
+
+
+```
+
+</details>
+
+## SimBoolParameter
 
 - 0 (`ENTITY_START`, type=string)\
   Value: `PARAMETER`
@@ -685,6 +777,85 @@ text value with spaces
 - 1220 (`GEOSRC_PROPERTY`, type=uint32/enum)\
   Value: See [SimGeometrySourceProperty](FORMAT_codxf_enum#simgeometrysourceproperty). Only present when a SimGeometryParameterSource is attached.
 
+<details>
+  <summary>
+  <img align=top  src="./icons/dxf_example.png" />
+  SimBoolParameter without Value Pointer
+  </summary>
+
+```
+0
+PARAMETER
+1034
+2
+900
+99
+1001
+Parameter X
+1003
+66592
+1004
+1
+1014
+2
+1007
+1
+1010
+text value with spaces
+1012
+3
+1013
+1
+```
+
+</details>
+
+<details>
+  <summary>
+  <img align=top src="./icons/dxf_example.png" />
+  SimBoolParameter with Value Pointer
+</summary>
+
+```
+0
+PARAMETER
+1034
+2
+900
+99
+1001
+Parameter X
+1003
+66592
+1004
+1
+1014
+2
+1007
+1
+1010
+text value with spaces
+1012
+3
+1013
+1
+1219
+00000000-0000-0000-0000-000000000000
+1218
+2255
+1215
+2.00000000
+1216
+0.00000000
+1217
+0.00000000
+1214
+
+
+
+```
+
+</details>
   ## SimStringParameter
 
 - 0 (`ENTITY_START`, type=string)\
@@ -724,9 +895,89 @@ text value with spaces
 - 1214 (`MVPTR_GRAPHNAME`, type=string)\
   Value: Graph name value of the ValuePointer. Only present when a MultiValueSource is attached. See [MultiValuePointer](#multivaluepointer)
 - 1220 (`GEOSRC_PROPERTY`, type=uint32/enum)\
-  Value: See [SimGeometrySourceProperty](FORMAT_codxf_enum#simgeometrysourceproperty). Only present when a SimGeometryParameterSource is attached.
+ Value: See [SimGeometrySourceProperty](FORMAT_codxf_enum#simgeometrysourceproperty). Only present when a SimGeometryParameterSource is attached.
+<details>
+  <summary>
+  <img align=top  src="./icons/dxf_example.png" />
+  SimStringParameter without Value Pointer
+  </summary>
 
-  ## SimEnumParameter
+```
+
+0
+PARAMETER
+1034
+3
+900
+99
+1001
+Parameter X
+1003
+66592
+1004
+1
+1014
+2
+1007
+test string
+1010
+text value with spaces
+1012
+3
+1013
+1
+
+```
+
+</details>
+
+<details>
+  <summary>
+  <img align=top src="./icons/dxf_example.png" />
+  SimStringParameter with Value Pointer
+</summary>
+
+```
+0
+PARAMETER
+1034
+3
+900
+99
+1001
+Parameter X
+1003
+66592
+1004
+1
+1014
+2
+1007
+abc
+1010
+text value with spaces
+1012
+3
+1013
+1
+1219
+00000000-0000-0000-0000-000000000000
+1218
+2255
+1215
+4.00000000
+1216
+0.00000000
+1217
+0.00000000
+1214
+
+
+```
+
+</details>
+
+## SimEnumParameter
 
 - 0 (`ENTITY_START`, type=string)\
   Value: `PARAMETER`
@@ -772,6 +1023,45 @@ text value with spaces
   Value: Parent SimTaxonomyEntry which contains the possible values as children
 - 1033 (`ENUMPARAM_PARENT_TAXONOMYENTRY_GLOBALID`, type=guid)\
   Value: Parent SimTaxonomyEntry which contains the possible values as children
+
+<details>
+  <summary>
+  <img align=top  src="./icons/dxf_example.png" />
+  SimEnumParameter without Value Pointer
+  </summary>
+
+```
+0
+PARAMETER
+1034
+4
+900
+99
+1001
+Parameter X
+1003
+66592
+1004
+1
+1014
+2
+1010
+text value with spaces
+1012
+3
+1013
+1
+1030
+0
+1031
+00000000-0000-0000-0000-000000000000
+1032
+0
+1033
+00000000-0000-0000-0000-000000000000
+```
+
+</details>
 
 ## MultiValuePointer
 
