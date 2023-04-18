@@ -1,6 +1,6 @@
 ## General
 
-Current Version: 11
+Current Version: 12
 
 * In PlainText format, all numbers end with ;
 * Bool = 1 byte, 0 = False, else True
@@ -14,7 +14,7 @@ Current Version: 11
 HEADER
 	FormatType		char(UTF16)					Either B for binary or T for Plaintext
 	Version			string			
-	ModelID			string			>= 8			Guid in N format
+	ModelID			string			>= 8, < 12			Guid in N format
 	ModelID			ulong			[5-7]
 	ModelPermissions	ulong			>= 6			Flags
 	GeometryPermissions	ulong			>= 6			Flags
@@ -227,6 +227,7 @@ CONTENT
 
 	Linked Models (# LinkedModelCount)
 	{
-		Path		string						Path relative to current file
+		Path		string						<  12 	Path relative to current file
+		FileId		int32						>= 12	Resource file Id of the linked file
 	}
 ```
