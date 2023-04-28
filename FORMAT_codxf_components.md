@@ -2,7 +2,11 @@
 
 - [Entities](#entities)
   - [SimComponent](#simcomponent)
-  - [SimParameter](#simparameter)
+  - [SimDoubleParameter (Previously: SimParameter)](#simdoubleparameter-previously-simparameter)
+  - [SimIntegerParameter](#simintegerparameter)
+  - [SimBoolParameter](#simboolparameter)
+  - [SimStringParameter](#simstringparameter)
+  - [SimEnumParameter](#simenumparameter)
   - [MultiValuePointer](#multivaluepointer)
   - [SimComponentReference](#simcomponentreference)
   - [SimCalculation](#simcalculation)
@@ -11,6 +15,7 @@
   - [SimComponentInstance](#simcomponentinstance)
   - [SimInstancePlacement](#siminstanceplacement)
     - [SimInstancePlacementNetwork](#siminstanceplacementnetwork)
+    - [SimInstancePlacementSimNetwork](#siminstanceplacementsimnetwork)
     - [SimInstancePlacementGeometry](#siminstanceplacementgeometry)
   - [SimAccessProfileEntry](#simaccessprofileentry)
 - [Special Types](#special-types)
@@ -2013,6 +2018,21 @@ SimInstancePlacementNetworks are [Complex Entities](FORMAT_dxf#complex-entity).
   Value: `INSTANCE_PLACEMENT_NETWORK`
 - 100 (`CLASS_NAME`, type=string)\
   Value: `SIMULTAN.Data.Components.SimInstancePlacementNetwork`
+- 1621 (`INST_NETWORKELEMENT_ID`, type=int64)\
+  Value: The local Id of the referenced network element. See [SimId](FORMAT_dxf#simid)
+- 1666 (`INST_NETWORKELEMENT_LOCATION`, type=guid)\
+  Value: The global Id of the referenced network element. See [SimId](FORMAT_dxf#simid)
+- 0 (`ENTITY_START`, type=string)\
+  Value: `SEQEND`, See [Complex Entity](FORMAT_dxf#complex-entity).
+
+### SimInstancePlacementSimNetwork
+
+SimInstancePlacementSimNetwork are [Complex Entities](FORMAT_dxf#complex-entity).
+
+- 0 (`ENTITY_START`, type=string)\
+  Value: `INSTANCE_PLACEMENT_SIMNETWORK`
+- 100 (`CLASS_NAME`, type=string)\
+  Value: `SIMULTAN.Data.Components.SimInstancePlacementSimNetwork`
 - 1621 (`INST_NETWORKELEMENT_ID`, type=int64)\
   Value: The local Id of the referenced network element. See [SimId](FORMAT_dxf#simid)
 - 1666 (`INST_NETWORKELEMENT_LOCATION`, type=guid)\
