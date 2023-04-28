@@ -2022,6 +2022,8 @@ SimInstancePlacementNetworks are [Complex Entities](FORMAT_dxf#complex-entity).
   Value: The local Id of the referenced network element. See [SimId](FORMAT_dxf#simid)
 - 1666 (`INST_NETWORKELEMENT_LOCATION`, type=guid)\
   Value: The global Id of the referenced network element. See [SimId](FORMAT_dxf#simid)
+- 1673 (`PLACEMENT_INSTANCE_TYPE`, type=uint32/enum)\
+  See [SimInstanceType](FORMAT_codxf_enum#siminstancetype)
 - 0 (`ENTITY_START`, type=string)\
   Value: `SEQEND`, See [Complex Entity](FORMAT_dxf#complex-entity).
 
@@ -2037,6 +2039,8 @@ SimInstancePlacementSimNetwork are [Complex Entities](FORMAT_dxf#complex-entity)
   Value: The local Id of the referenced network element. See [SimId](FORMAT_dxf#simid)
 - 1666 (`INST_NETWORKELEMENT_LOCATION`, type=guid)\
   Value: The global Id of the referenced network element. See [SimId](FORMAT_dxf#simid)
+- 1673 (`PLACEMENT_INSTANCE_TYPE`, type=uint32/enum)\
+  See [SimInstanceType](FORMAT_codxf_enum#siminstancetype)
 - 0 (`ENTITY_START`, type=string)\
   Value: `SEQEND`, See [Complex Entity](FORMAT_dxf#complex-entity).
 
@@ -2054,6 +2058,8 @@ SimInstancePlacementGeometries are [Complex Entities](FORMAT_dxf#complex-entity)
   Value: The Id of the referenced geometry in the geometry file.
 - 1672 (`PLACEMENT_STATE`, type=uint32/enum)\
   See [SimInstancePlacementState](FORMAT_codxf_enum#siminstanceplacementstate)
+- 1673 (`PLACEMENT_INSTANCE_TYPE`, type=uint32/enum)\
+  See [SimInstanceType](FORMAT_codxf_enum#siminstancetype)
 - 0 (`ENTITY_START`, type=string)\
   Value: `SEQEND`, See [Complex Entity](FORMAT_dxf#complex-entity).
 

@@ -148,17 +148,43 @@ Flags, serialized as uint32.
 
 ## SimInstanceType
 
-- 0: `SimInstanceType.None`
-- 1: `SimInstanceType.Entity3D`
-- 2: `SimInstanceType.GeometricVolume`
-- 3: `SimInstanceType.GeometricSurface`
-- 4: `SimInstanceType.AttributesFace`
-- 5: `SimInstanceType.NetworkNode`
-- 6: `SimInstanceType.NetworkEdge`
-- 7: `SimInstanceType.Group`
-- 8: `SimInstanceType.BuiltStructure`
-- 11: `SimInstanceType.AttributesEdge`
-- 12: `SimInstanceType.AttributesPoint`
+- 0 (0b): `SimInstanceType.None`
+- 1 (1b << 0): `SimInstanceType.Entity3D`
+- 2 (1b << 1): `SimInstanceType.AttributesFace`
+- 4 (1b << 2): `SimInstanceType.NetworkNode`
+- 8 (1b << 3): `SimInstanceType.NetworkEdge`
+- 16 (1b << 4): `SimInstanceType.Group`
+- 32 (1b << 5): `SimInstanceType.BuiltStructure`
+- 64 (1b << 6): `SimInstanceType.InPort`
+- 128 (1b << 7): `SimInstanceType.OutPort`
+- 256 (1b << 8): `SimInstanceType.AttributesEdge`
+- 512 (1b << 9): `SimInstanceType.AttributesPoint`
+- 1024 (1b << 10): `SimInstanceType.SimNetworkBlock`
+- 1073741824 (1b << 30): `SimInstanceType.GeometricSurface`
+- 2147483648 (1b << 31): `SimInstanceType.GeometricVolume`
+
+<details>
+  <summary>
+  <img align=top src="./icons/version_hint.png" />
+  Before Version 23, the following uint32 values where used
+  </summary>
+
+  - 0: `SimInstanceType.None`
+  - 1: `SimInstanceType.Entity3D`
+  - 2: `SimInstanceType.GeometricVolume`
+  - 3: `SimInstanceType.GeometricSurface`
+  - 4: `SimInstanceType.AttributesFace`
+  - 5: `SimInstanceType.NetworkNode`
+  - 6: `SimInstanceType.NetworkEdge`
+  - 7: `SimInstanceType.Group`
+  - 8: `SimInstanceType.BuiltStructure`
+  - 9: `SimInstanceType.InPort`
+  - 10: `SimInstanceType.OutPort`
+  - 11: `SimInstanceType.AttributesEdge`
+  - 12: `SimInstanceType.AttributesPoint`
+  - 13: `SimInstanceType.SimNetworkBlock`
+
+</details>
 
 <details>
   <summary>
