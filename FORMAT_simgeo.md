@@ -19,6 +19,7 @@ HEADER
 	ModelPermissions	ulong			>= 6			Flags
 	GeometryPermissions	ulong			>= 6			Flags
 	LayerPermissions	ulong			>= 6			Flags
+	CleanupTolerance	double			>= 13
 	LayerCount		int32
 	VertexCount		int32
 	EdgeCount		int32
