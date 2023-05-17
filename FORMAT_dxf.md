@@ -14,6 +14,7 @@
     - [Color](#color)
     - [Quaternion](#quaternion)
     - [DateTime](#datetime)
+    - [CultureInfo](#cultureinfo)
 - [Old](#old)
         - [Table of Contents](#table-of-contents)
     - [DXF File Structure](#dxf-file-structure)
@@ -221,6 +222,10 @@ This implementation matches the default `ToString`/`Parse` methods of the `Syste
 ### <a name="datetime">DateTime</a>
 
 DateTimes are always serialized in UTC Ticks stored as int64. See the [Microsoft Docs](https://docs.microsoft.com/en-us/dotnet/api/system.datetime.ticks?view=netframework-4.7.2#remarks) for the the exact definition of Ticks.
+
+### <a name="cultureinfo">CultureInfo</a>
+
+CultureInfo are serialized as their country code. See the [Microsoft Docs](https://learn.microsoft.com/en-us/dotnet/api/system.globalization.cultureinfo.name?view=netframework-4.7.2).
 
 # Old
 
