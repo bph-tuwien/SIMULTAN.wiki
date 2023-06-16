@@ -42,7 +42,7 @@ SimComponents are [Complex Entities](FORMAT_dxf#complex-entity).
   See [SimComponentValidity](FORMAT_codxf_enum#simcomponentvalidity)
 - 1432 (`PROFILE`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))
   - [SimAccessProfileEntry](#simaccessprofileentry)
-- 1406 (`CURRENT_SLOT`, type=string)\
+- 1406 (`MAIN_SLOT`, type=string)\
   see `SimComponent.CurrrentSlot` and [SimSlot](#simslot). _Remarks_: Contains only a slot base string.
 - 1420 (`COLOR`, type=[color](FORMAT_dxf#color))\
   see `SimComponent.ComponentColor`
@@ -61,6 +61,9 @@ SimComponents are [Complex Entities](FORMAT_dxf#complex-entity).
 - 1411 (`CONTAINED_CALCULATIONS`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))\
   Value: Number of calculations, see `SimComponent.Calculations`.
   - [SimCalculation](#simcalculation)
+- 1422 (`SLOTS`, type=[long/array](FORMAT_dxf#arrays))
+  - [SimTaxonomyEntry](#simtaxonomyentry)
+    Values: The LocalIDs of the [SimTaxonomyEntry](#simtaxonomyentry)
 - 1428 (`INSTANCE_TYPE`, type=uint32/enum)\
   Value: See [SimInstanceType](#siminstancetype)
 
@@ -77,6 +80,18 @@ SimComponents are [Complex Entities](FORMAT_dxf#complex-entity).
   see [SimComponentContentSorting](FORMAT_codxf_enum#simcomponentcontentsorting)
 - 0 (`ENTITY_START`, type=string)\
   Value: `SEQEND`, See [Complex Entity](FORMAT_dxf#complex-entity).
+
+<details>
+  <summary>
+  <img align=top  src="./icons/version_hint.png" />
+In version 25 the slot system for components were reworked. The following changes were made: 
+  </summary>
+
+- Before version 25, `1406 MAIN_SLOT` was called `1406 CURRENT_SLOT`
+- `1406 MAIN_SLOT` has only value in child components, representing the SLOT of their parent container, the See [SimComponent](#simcomponent)
+- `1422 SLOTS` were added, containing the slots of the componnet. [SimTaxonomyEntry](#simtaxonomyentry).
+
+</details>
 
 <details>
   <summary>
@@ -114,7 +129,7 @@ Before Version 21, an additional entity sequence `1418 (MAPPINGS_TO_EXCEL_TOOLS)
     The global id in the path is only available starting from Version 12
     </summary>
 
-    The global id (920, `Y_VALUE`) in 6201 (`MAP_PATH`) is only available starting from Version 12
+  The global id (920, `Y_VALUE`) in 6201 (`MAP_PATH`) is only available starting from Version 12
 
   </details>
 
