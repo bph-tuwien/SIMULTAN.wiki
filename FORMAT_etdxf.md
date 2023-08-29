@@ -102,6 +102,8 @@ All rules have a common structure.
   see [SimDataMappingDirection](#simdatamappingdirection)
 * 6015 (`RULE_REFERENCEPOSITION`, uint32/enum)\
   see [SimDataMappingReferencePoint](#simdatamappingreferencepoint)
+* 6027 (`RULE_REFERENCEPOSITION`, uint32/enum)\
+  see [SimDataMappingReferencePoint](#simdatamappingreferencepoint)
 * Type specific properties, see subsections
 * 0 (`ENTITY_START`, type=string)\
   Value: `SEQEND`, See [Complex Entity](FORMAT_dxf#complex-entity).
