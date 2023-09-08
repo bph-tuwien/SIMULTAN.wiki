@@ -1782,8 +1782,6 @@ SEQEND
   see [SimId](FORMAT_dxf#simid)
 - 1601 (`NAME`, type=string)\
   see `SimComponentInstance.Name`
-- 1602 (`INSTANCE_TYPE`, type=uint32/enum)\
-  see [SimInstanceType](FORMAT_codxf_enum#siminstancetype)
 - 1609 (`STATE_ISREALIZED`, type=bool)\
   see `SimComponentInstance.State.IsRealized`
 - 1665 (`STATE_CONNECTION_STATE`, type=uint32/enum)\
@@ -1807,14 +1805,25 @@ SEQEND
     Value: See `SimInstanceSizeTransferDefinitionItem.Addend`
 - 1650 (`INST_PARAMS`, type=[int32/array](FORMAT_dxf#arrays))\
   Value: Number of instance parameters
-  - 1034 (`PARAMTYPE`, type=int)\
-    Value: Type of the parameter (Double - 0, Integer - 1, Bool - 2, String - 3, Enum - 4)
   - 1651 (`INST_PARAM_ID`, type=int64)\
     Value: Id of the parameter
-  - 1652 (`INST_PARAM_VAL`, type=double)\
+  - 1034 (`PARAMTYPE`, type=int)\
+    Value: Type of the parameter (Double - 0, Integer - 1, Bool - 2, String - 3, Enum - 4)
+  - 1652 (`INST_PARAM_VAL`, type=depends on the `PARAMTYPE`)\
     Value: The instance value of the parameter
 - 1667 (`INST_PROPAGATE_PARAM_CHANGES`, type=bool)\
   Value: See `SimComponentInstance.PropagateParameterChanges`
+
+<details>
+  <summary>
+  <img align=top src="./icons/version_hint.png" />
+    Before Version 27, an additional field 1602 INSTANCE_TYPE was present.
+  </summary>
+
+  - 1602 (`INSTANCE_TYPE`, type=uint32/enum)\
+    see [SimInstanceType](FORMAT_codxf_enum#siminstancetype)
+
+</details>
 
 <details>
   <summary>
@@ -2077,6 +2086,16 @@ SimInstancePlacementGeometries are [Complex Entities](FORMAT_dxf#complex-entity)
   See [SimInstanceType](FORMAT_codxf_enum#siminstancetype)
 - 0 (`ENTITY_START`, type=string)\
   Value: `SEQEND`, See [Complex Entity](FORMAT_dxf#complex-entity).
+
+<details>
+  <summary>
+  <img align=top src="./icons/version_hint.png" />
+  Key 1673 (`PLACEMENT_INSTANCE_TYPE`) is only available when Version >= 27
+  </summary>
+
+Key 1673 (`PLACEMENT_INSTANCE_TYPE`) is only available when Version >= 27. Before Version 27, the instance type has only been stored in the 
+
+</details>
 
 ## SimAccessProfileEntry
 

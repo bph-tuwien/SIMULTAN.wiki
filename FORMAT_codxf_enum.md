@@ -166,7 +166,7 @@ Flags, serialized as uint32.
 <details>
   <summary>
   <img align=top src="./icons/version_hint.png" />
-  Before Version 23, the following uint32 values where used
+  Before Version 27, the following uint32 values where used
   </summary>
 
   - 0: `SimInstanceType.None`
