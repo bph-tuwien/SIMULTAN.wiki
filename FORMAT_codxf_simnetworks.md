@@ -26,6 +26,12 @@ SimNetworks are [Complex Entities](FORMAT_dxf#complex-entity).
   Value: X-Position of the element
 - 9504 (`POSITION_Y`, type=double)\
   Value: Y-Position of the element
+- 9519 (`WIDTH`, type=double)\
+  Value: Width of the element
+- 9520 (`HEIGHT`, type=double)\
+  Value: Height of the element
+- 9518 (`COLOR`, type=[color](FORMAT_dxf#color))\
+  Value: Color of the element
 - 9514 (`GEOM_REP_FILE_KEY`, type=type=uint32/enum)\
   See [GeometricReference](#geometricreference)
 - 9515 (`GEOM_REP_GEOM_ID`, type=type=uint32/enum)\
@@ -55,10 +61,16 @@ SimNetworkBlocks are [Complex Entities](FORMAT_dxf#complex-entity).
   see [SimId](FORMAT_dxf#simid)
 - 2 (`ENTITY_NAME`, type=string)\
   Value: Name of the Block
+- 9518 (`COLOR`, type=[color](FORMAT_dxf#color))\
+  Value: Color of the element
 - 9503 (`POSITION_X`, type=double)\
   Value: X-Position of the element
 - 9504 (`POSITION_Y`, type=double)\
   Value: Y-Position of the element
+- 9519 (`WIDTH`, type=double)\
+  Value: Width of the element
+- 9520 (`HEIGHT`, type=double)\
+  Value: Height of the element
 - 9505 (`PORTS`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))
   - [SimNetworkPort](#simnetworkport)
 - 0 (`ENTITY_START`, type=string)\
@@ -80,6 +92,12 @@ SimNetworkBlocks are [Complex Entities](FORMAT_dxf#complex-entity).
   Value: Name of the Port
 - 9506 (`PORT_TYPE`, type=type=uint32/enum)\
   See [PortType](#porttype)
+- 9518 (`COLOR`, type=[color](FORMAT_dxf#color))\
+  Value: Color of the element
+- 9503 (`POSITION_X`, type=double)\
+  Value: X-Position of the element
+- 9504 (`POSITION_Y`, type=double)\
+  Value: Y-Position of the element
 - 9514 (`GEOM_REP_FILE_KEY`, type=type=uint32/enum)\
   See [GeometricReference](#geometricreference)
 - 9515 (`GEOM_REP_GEOM_ID`, type=type=uint32/enum)\
@@ -99,10 +117,18 @@ SimNetworkBlocks are [Complex Entities](FORMAT_dxf#complex-entity).
   Value: Id of the source port
 - 9512 (`TARGET_PORT`, type=int64)\
   Value: Id of the target port
+- 9518 (`COLOR`, type=[color](FORMAT_dxf#color))\
+  Value: Color of the element
 - 9514 (`GEOM_REP_FILE_KEY`, type=type=uint32/enum)\
   See [GeometricReference](#geometricreference)
 - 9515 (`GEOM_REP_GEOM_ID`, type=type=uint32/enum)\
   See [GeometricReference](#geometricreference)
+- 9521 (`CONTROL_POINTS`, type=[int32/array](FORMAT_dxf#arrays))\
+  Value: Number of control points
+  - 9503 (`POSITION_X`, type=double)\
+    Value: X-Position of the control point
+  - 9504 (`POSITION_Y`, type=double)\
+    Value: Y-Position of the control point
 
 # Enumerations
 
