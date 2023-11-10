@@ -21,7 +21,15 @@ simlinks files store MultiLinks. The file consists of two sections:
   Value: `MULTI_LINK`
 * 901 (`NUMBER_OF`, type=[int32/array](FORMAT_dxf#arrays))\
   Value: Number of Representations
-  * 10 (`COORDS_X`, type=int32)\
-  Value: Key of the representation
+  * 10 (`COORDS_X`, type=string)\
+  Value: Key of the representation (Sha256 machine hash as hex string without '-' delimiter)
   * 20 (`COORD_Y`, type=string)\
   Value: Value of the representation
+
+<details>
+  <summary>
+  <img align=top  src="./icons/version_hint.png" />
+  Before Version 29, 10 (COORDS_X) contained the hash as an int
+  </summary>
+  Before Version 29, 10 (COORDS_X) contained the hash as an int
+</details>
