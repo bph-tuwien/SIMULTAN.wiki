@@ -59,3 +59,16 @@ CODXF files store SimComponents, Assets/Resources and Networks. The file consist
   Before Version 4, an additional section `IMPORTANT` has been stored after the network section
 
 </details>
+
+# Version History
+
+ * 18: BigTables now support differnt types
+ * 19: SimParameters with different types
+ * 20: Added Geometry References
+ * 21: ExcelMapping rework
+ * 22: Bigfix
+ * 23: Taxonomy Localization
+ * 24: -- (reserved but has never been used)
+ * 25: Multislots
+ * 26: Added more details to SimNetwork ports
+ * 27: Multigeometry
