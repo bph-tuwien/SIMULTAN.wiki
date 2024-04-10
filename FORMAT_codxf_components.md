@@ -2,7 +2,11 @@
 
 - [Entities](#entities)
   - [SimComponent](#simcomponent)
-  - [SimParameter](#simparameter)
+  - [SimDoubleParameter (Previously: SimParameter)](#simdoubleparameter-previously-simparameter)
+  - [SimIntegerParameter](#simintegerparameter)
+  - [SimBoolParameter](#simboolparameter)
+  - [SimStringParameter](#simstringparameter)
+  - [SimEnumParameter](#simenumparameter)
   - [MultiValuePointer](#multivaluepointer)
   - [SimComponentReference](#simcomponentreference)
   - [SimCalculation](#simcalculation)
