@@ -9,6 +9,7 @@
     - [SimDataMappingRuleParameter](#simdatamappingruleparameter)
     - [SimDataMappingRuleInstance](#simdatamappingruleinstance)
     - [SimDataMappingRuleFace](#simdatamappingruleface)
+    - [SimDataMappingRuleVolume](#simdatamappingrulevolume)
   - [DataMappingReadRule](#datamappingreadrule)
   - [ExcelTool](#exceltool)
   - [ExcelMappingNode](#excelmappingnode)
@@ -21,22 +22,20 @@
     - [SimDataMappingParameterFilterProperties](#simdatamappingparameterfilterproperties)
     - [SimDataMappingInstanceFilterProperties](#simdatamappinginstancefilterproperties)
     - [SimDataMappingFaceFilterProperties](#simdatamappingfacefilterproperties)
+    - [SimDataMappingVolumeFilterProperties](#simdatamappingvolumefilterproperties)
   - [DataMapping Properties](#datamapping-properties)
     - [SimDataMappingComponentMappingProperties](#simdatamappingcomponentmappingproperties)
     - [SimDataMappingParameterMappingProperties](#simdatamappingparametermappingproperties)
     - [SimDataMappingInstanceMappingProperties](#simdatamappinginstancemappingproperties)
     - [SimDataMappingFaceMappingProperties](#simdatamappingfacemappingproperties)
+    - [SimDataMappingVolumeMappingProperties](#simdatamappingvolumemappingproperties)
   - [SimDataMappingFilterType](#simdatamappingfiltertype)
   - [SimDataMappingDirection](#simdatamappingdirection)
   - [SimDataMappingReferencePoint](#simdatamappingreferencepoint)
   - [SimDataMappingRuleTraversalStrategy](#simdatamappingruletraversalstrategy)
   - [SimDataMappingFaceType](#simdatamappingfacetype)
-  - [MappingSubject](#mappingsubject)
-  - [ExcelMappingRange](#excelmappingrange)
-  - [TraversalStrategy](#traversalstrategy)
 - [Special Types](#special-types)
   - [Data Mapping Filter](#data-mapping-filter)
-  - [OLD ExcelMappingFilter](#old-excelmappingfilter)
 
 # Info
 
@@ -137,10 +136,11 @@ Typename: `SIMULTAN.DataMapping.SimDataMappingRuleComponent`
 * 6013 (`RULE_CHILDREN`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))\
   Value: Number of child rules\
   May contain:
-  *  [SimDataMappingRuleComponent](#simdatamappingrulecomponent)
-  *  [SimDataMappingRuleParameter](#simdatamappingruleparameter)
-  *  [SimDataMappingRuleInstance](#simdatamappingruleinstance)
-  *  [SimDataMappingRuleFace](#simdatamappingruleface)
+  * [SimDataMappingRuleComponent](#simdatamappingrulecomponent)
+  * [SimDataMappingRuleParameter](#simdatamappingruleparameter)
+  * [SimDataMappingRuleInstance](#simdatamappingruleinstance)
+  * [SimDataMappingRuleFace](#simdatamappingruleface)
+  * [SimDataMappingRuleFace](#simdatamappingrulevolume)
 
 ### SimDataMappingRuleParameter
 
@@ -189,6 +189,7 @@ Typename: `SIMULTAN.DataMapping.SimDataMappingRuleInstance`
   * [SimDataMappingRuleComponent](#simdatamappingrulecomponent)
   * [SimDataMappingRuleParameter](#SimDataMappingRuleParameter)
   * [SimDataMappingRuleFace](#simdatamappingruleface)
+  * [SimDataMappingRuleVolume](#simdatamappingrulevolume)
 
 ### SimDataMappingRuleFace
 
@@ -215,6 +216,37 @@ Typename: `SIMULTAN.DataMapping.SimDataMappingRuleFace`
   * [SimDataMappingRuleComponent](#simdatamappingrulecomponent)
   * [SimDataMappingRuleInstance](#simdatamappingruleinstance)
   * [SimDataMappingRuleFace](#simdatamappingruleface)
+  * [SimDataMappingRuleVolume](#simdatamappingrulevolume)
+
+### SimDataMappingRuleVolume
+
+Entity name: `DATAMAPPING_RULE_VOLUME`\
+Typename: `SIMULTAN.DataMapping.SimDataMappingRuleVolume`
+
+* 6006 (`RULE_PROPERTIES`, type=[int32/array](FORMAT_dxf#arrays))\
+  Value: Number of properties
+  * 910 (`X_VALUE`, type=int32/enum)\
+    See [SimDataMappingVolumeMappingProperties](#simdatamappingvolumemappingproperties)
+* 6010 (`RULE_FILTER`, type=[int32/array](FORMAT_dxf#arrays))\
+  Value: Number of filter
+  * 6016 (`RULE_FILTER_PROPERTY`, type=uint32/enum)\
+    See [SimDataMappingVolumeFilterProperties](#simdatamappingvolumefilterproperties)
+  * 6017 (`RULE_FILTER_TYPE`, type=uint32/enum)\
+    See [SimDataMappingFilterType](#simdatamappingfiltertype)
+  * 6019 (`RULE_FILTER_VALUE2`, optional)\
+    See [Data Mapping Filter](#data-mapping-filter)
+  * 6018 (`RULE_FILTER_VALUE`)\
+    See [Data Mapping Filter](#data-mapping-filter)
+* 6013 (`RULE_CHILDREN`, type=int32/[Entity Sequence](FORMAT_dxf#entity-sequence))\
+  Value: Number of child rules\
+  May contain:
+  * [SimDataMappingRuleComponent](#simdatamappingrulecomponent)
+  * [SimDataMappingRuleInstance](#simdatamappingruleinstance)
+  * [SimDataMappingRuleFace](#simdatamappingruleface)
+
+
+
+
 
 ## DataMappingReadRule
 
@@ -720,6 +752,13 @@ Name
 - 0: `SimDataMappingFaceFilterProperties.Name`
 - 1: `SimDataMappingFaceFilterProperties.FaceType`
 - 2: `SimDataMappingFaceFilterProperties.FileKey`
+- 3: `SimDataMappingFaceFilterProperties.FileTags`
+
+### SimDataMappingVolumeFilterProperties
+
+- 0: `SimDataMappingVolumeFilterProperties.Name`
+- 1: `SimDataMappingVolumeFilterProperties.FileKey`
+- 2: `SimDataMappingVolumeFilterProperties.FileTags`
 
 ## DataMapping Properties
 
@@ -752,6 +791,15 @@ Name
 - 3: `SimDataMappingFaceMappingProperties.Incline`
 - 4: `SimDataMappingFaceMappingProperties.Orientation`
 
+### SimDataMappingVolumeMappingProperties
+
+- 0: `SimDataMappingVolumeMappingProperties.Name`
+- 1: `SimDataMappingVolumeMappingProperties.Id`
+- 2: `SimDataMappingVolumeMappingProperties.Volume`
+- 3: `SimDataMappingVolumeMappingProperties.FloorArea`
+- 4: `SimDataMappingVolumeMappingProperties.Height`
+- 5: `SimDataMappingVolumeMappingProperties.CeilingElevation`
+- 6: `SimDataMappingVolumeMappingProperties.FloorElevation`
 
 ## SimDataMappingFilterType
 
@@ -765,6 +813,7 @@ Name
 - 7: `SimDataMappingFilterType.Category`
 - 8: `SimDataMappingFilterType.Integer`
 - 9: `SimDataMappingFilterType.WallType`
+- 10: `SimDataMappingFilterType.Null`
 
 
 ## SimDataMappingDirection
@@ -789,60 +838,6 @@ Name
 - 1: `SimDataMappingFaceType.Floor`
 - 2: `SimDataMappingFaceType.Ceiling`
 - 3: `SimDataMappingFaceType.FloorOrCeiling`
-
-
-
-## MappingSubject
-
-- 0: `MappingSubject.Component`
-- 1: `MappingSubject.Parameter`
-- 2: `MappingSubject.Geometry`
-- 3: `MappingSubject.GeometryPoint`
-- 4: `MappingSubject.GeometryArea`
-- 5: `MappingSubject.GeometricOrientation`
-- 6: `MappingSubject.GeometricIncline`
-- 7: `MappingSubject.Instance`
-
-<details>
-  <summary>
-  <img align=top src="./icons/version_hint.png" />
-  Before version 12, the enumeration was serialized as a char
-  </summary>
-
-- `COMPONENT`: `MappingSubject.Component`
-- `PARAMETER`: `MappingSubject.Parameter`
-- `GEOMETRY`: `MappingSubject.Geometry`
-- `GEOMETRY_POINT`: `MappingSubject.GeometryPoint`
-- `GEOMETRY_AREA`: `MappingSubject.GeometryArea`
-- `GEOMETRY_ORIENTATION`: `MappingSubject.GeometricOrientation`
-- `GEOMETRY_INCLINE`: `MappingSubject.GeometricIncline`
-- `INSTANCE`: `MappingSubject.Instance`
-
-</details>
-
-## ExcelMappingRange
-
-- 0: `ExcelMappingRange.SingleValue`
-- 1: `ExcelMappingRange.VectorValues`
-- 2: `ExcelMappingRange.MatrixValues`
-
-## TraversalStrategy
-
-- 0: `TraversalStrategy.SUBTREE_ONLY`
-- 1: `TraversalStrategy.REFERENCES_ONLY`
-- 2: `TraversalStrategy.SUBTREE_AND_REFERENCES`
-
-<details>
-  <summary>
-  <img align=top src="./icons/version_hint.png" />
-  Before version 12, the enumeration was serialized as a char
-  </summary>
-
-- `SUBTREE_ONLY`: `TraversalStrategy.SUBTREE_ONLY`
-- `REFERENCES_ONLY`: `TraversalStrategy.REFERENCES_ONLY`
-- `SUBTREE_AND_REFERENCES`: `TraversalStrategy.SUBTREE_AND_REFERENCES`
-
-</details>
 
 # Special Types
 
@@ -900,43 +895,6 @@ Name
 * 6018 (`RULE_FILTER_VALUE`, type=uint32/enum)\
   Value: See [SimCategory](FORMAT_codxf_enum#simdatamappingfacetype)
 
-
-
-
-
-
-## OLD ExcelMappingFilter
-
-**String**
-
-Format: `[StringValue]_|_System.String`
-
-**Int32**
-
-Format: `[IntValue]_|_System.Int32`
-
-**Int64**
-
-Format: `[IntValue]_|_System.Int64`
-
-**Double**
-
-Format: `[DoubleValue]_|_System.Double`
-
-**Bool**
-
-Format: `[True]_|_System.Boolean` or `[False]_|_System.Boolean`
-
-**SimCategory**
-
-Format: `[EnumText]_|_ParameterStructure.Component.Category`
-
-**SimInfoFlow**
-
-Format: `[EnumText]_|_ParameterStructure.Component.InfoFlow`
-
-**InstanceStateFilter**
-
-Format: `1602_|_[SimInstanceType]_|_1609_|_[IsRealized]_|_ParameterStructure.Instances.InstanceState`
-* [SimInstanceType](Format_codxf_enum#siminstancetype) is given in the pre-V12 text serialization
-* IsRealized contains "1" for True and "0" for False
+**Null**
+* 6018 (`RULE_FILTER_VALUE`, type=string)
+  Value: Always an empty string

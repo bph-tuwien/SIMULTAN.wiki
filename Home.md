@@ -19,6 +19,8 @@ Welcome to the SIMULTAN Developer documentation!
  * [*.codxf (Component DXF)](FORMAT_codxf)
  * [*.etdxf (Excel Tool DXF)](FORMAT_etdxf)
  * [*.mvdxf (MultiValue DXF)](FORMAT_mvdxf)
+ * [*.grdxf (Geometric Relations DXF)](FORMAT_grdxf)
+ * [*.grfmdxf (Geometric Relation File Mapping DXF)](FORMAT_grfmdxf)
  * [*.simuser (User DXF)](FORMAT_simuser)
  * [*.spdxf (Siteplanner DXF)](FORMAT_spdxf)
  * [*.gmdxf (GeoMap DXF)](Format_gmdxf)
