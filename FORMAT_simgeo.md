@@ -1,6 +1,6 @@
 ## General
 
-Current Version: 13
+Current Version: 14
 
 * In PlainText format, all numbers end with ;
 * Bool = 1 byte, 0 = False, else True
