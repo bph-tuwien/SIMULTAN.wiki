@@ -1,6 +1,6 @@
 ## General
 
-Current Version: 14
+Current Version: 15
 
 * In PlainText format, all numbers end with ;
 * Bool = 1 byte, 0 = False, else True
@@ -102,8 +102,10 @@ CONTENT
 		HasParent	bool			>= 5
 		ParentModelID	ulong			[5-7] 			only when HasParent is not 0
 		ParentModelID	string			>= 8 			Guid in N format, only when HasParent is not 0
-		ParentGeometryIDulong			>= 5			only when HasParent is not 0
+		ParentGeometryID ulong			>= 5			only when HasParent is not 0
 		ParentName	unlong			>= 5			only when HasParent is not 0
+		BaseEdgeID  ulong			>= 16
+		BaseEdgeOrientation byte	>= 16
 		EdgeCount	int32
 		EdgeIDs[]	ulong (# EdgeCount)
 		ColorR		byte
@@ -122,7 +124,7 @@ CONTENT
 		HasParent	bool			>= 5
 		ParentModelID	ulong			[5-7] 			only when HasParent is not 0
 		ParentModelID	string			>= 8 			Guid in N format, only when HasParent is not 0
-		ParentGeometryIDulong			>= 5			only when HasParent is not 0
+		ParentGeometryID ulong			>= 5			only when HasParent is not 0
 		ParentName	unlong			>= 5			only when HasParent is not 0
 		EdgeCount	int32
 		EdgeIDs[]	ulong (# EdgeCount)
@@ -142,9 +144,10 @@ CONTENT
 		HasParent	bool			>= 5
 		ParentModelID	ulong			[5-7] 			only when HasParent is not 0
 		ParentModelID	string			>= 8 			Guid in N format, only when HasParent is not 0
-		ParentGeometryIDulong			>= 5			only when HasParent is not 0
+		ParentGeometryID ulong			>= 5			only when HasParent is not 0
 		ParentName	unlong			>= 5			only when HasParent is not 0
 		BoundaryID	ulong
+		BaseEdgeID  ulong			only in 15
 		HoleCount	int32
 		HoleIDs[]	ulong (# HoleCount)
 		Orientation	byte
