@@ -1,6 +1,7 @@
 ## General
 
-Current Version: 15
+* Version 18:
+  * Added mirror normal to ProxyGeometry
 
 * In PlainText format, all numbers end with ;
 * Bool = 1 byte, 0 = False, else True
