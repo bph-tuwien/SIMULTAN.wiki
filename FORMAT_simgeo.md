@@ -253,7 +253,8 @@ The following Content segments are arrays of structs. They start with a count an
 
 | Name                       | Size Plaintext | Version | Description |
 | :------------------------- | -------------: | ------: | :---------- |
-| *(# ValueMappingsCount) {* |          int32 |    >=11 |             |
+| ValueMappingsCount         |          int32 |    >=11 |             |
+| *(# ValueMappingsCount) {* |                |         |             |
 | ValueMappingLocalId        |           long |   >= 11 |             |
 | *}*                        |                |         |             |
 | ActiveValueMappingLocalId  |           long |   >= 11 |             |
