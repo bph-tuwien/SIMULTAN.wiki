@@ -106,7 +106,7 @@ The following Content segments are arrays of structs. They start with a count an
 | ColorA           |           byte |         |                                                |
 | ColorFromParent  |           bool |         |                                                |
 
-#### EdgeLoops EdgeLoopCount [int])
+#### EdgeLoops (EdgeLoopCount [int])
 
 | Name                 |       Size Plaintext | Version | Description                                    |
 | :------------------- | -------------------: | ------: | :--------------------------------------------- |

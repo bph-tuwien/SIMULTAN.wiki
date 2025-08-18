@@ -70,7 +70,10 @@ MVDXF files store SimMultiValues. The file consists of two sections:
   Value: List of values in a row, separated by `;` (`DELIMITER_WITHIN_ENTRY`).\
   Each entry starts with a type identifier character (except for NULL values). The following formats are used
   * `d`: Double in F8 format
-  * `n`: Integer
+  * `n`: 32-bit Integer
+  * `u`: Unsigned 32-bit Integer (starting from Version 30)
+  * `l`: 64-bit Integer (starting from Version 30)
+  * `m`: Unsigned 64-bit Integer (starting from Version 30)
   * `s`: Escaped string. Linebreaks are replaced with `\n`, `;` is replaced with `\;` and `\` is replaced with `\\`.
   * `b`: Boolean. `1` means True, `0` means False
   
