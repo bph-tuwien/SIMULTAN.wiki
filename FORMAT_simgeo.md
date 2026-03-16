@@ -6,10 +6,10 @@
 
 ## Versions
 
-* Version 18:
-  * Added mirror normal to ProxyGeometry
-* Version 17:
+* Version 18 (not released):
   * Added Generators and GeneratedBy
+* Version 17:
+  * Added mirror normal to ProxyGeometry
 
 ## Format
 
