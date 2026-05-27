@@ -1,3 +1,28 @@
+## 1.7.0
+
+* Added DoubleListParameter
+  * Double parameter with variable value count
+* SimNetwork bugfixes
+* Updated SimNetwork geometry representation
+* Fixed SimNetwork geometry synchronization
+* Fixed triangulation of faces with holes
+* Geometry cleanup improvements
+
+## 1.6.0
+
+* Geometry algorithms updates
+  * Added zero-area triangle removal
+  * Added coplanar face merging
+  * Added collinear edge merging
+* Added taxonomy merging
+* Added taxonomy JSON import/export
+
+## 1.5.0
+
+* Refactoring
+* Bugfixes
+* Geometry algorithms updates
+
 ## 1.4.0
 
 * Improved linkes files handling
