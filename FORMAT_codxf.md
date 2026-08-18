@@ -62,7 +62,7 @@ CODXF files store SimComponents, Assets/Resources and Networks. The file consist
 
 # Version History
 
- * 18: BigTables now support differnt types
+ * 18: BigTables now support different types
  * 19: SimParameters with different types
  * 20: Added Geometry References
  * 21: ExcelMapping rework
